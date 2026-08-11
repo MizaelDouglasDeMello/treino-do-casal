@@ -4,6 +4,7 @@
 // intensificação seguem exatamente o que está no material.
 
 const PLANO_PDF = {
+  id: 'pacholok-abcde',
   nome: 'ABCDE — 5x na semana',
   fonte: 'Método Pacholok · "Além da Genética"',
   aviso: 'Treino para intermediários e avançados. Se você ainda está no nível intermediário, ' +
@@ -104,26 +105,44 @@ const PLANO_PDF = {
   ]
 };
 
+// Cada plano novo (de outro PDF) entra aqui e ganha um botão na home
+// automaticamente, sem precisar mexer no HTML.
+const PLANOS = [PLANO_PDF];
+
 // ===================== UI =====================
-$('#btn-abrir-plano-pdf').addEventListener('click', () => {
-  renderPlanoPdf();
-  $('#modal-plano').querySelector('.modal-caixa').scrollTop = 0;
-  abrirModal('#modal-plano');
-});
+let planoAberto = null;
 
-function renderPlanoPdf() {
-  $('#plano-nome').textContent = PLANO_PDF.nome;
-  $('#plano-fonte').textContent = PLANO_PDF.fonte;
-  $('#plano-aviso').textContent = PLANO_PDF.aviso;
+function renderBotoesPlanos() {
+  const wrap = $('#lista-planos');
+  wrap.innerHTML = '';
+  PLANOS.forEach((plano, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-largo ' + (i === 0 ? 'btn-primario' : 'btn-secundario');
+    btn.textContent = 'Plano ' + plano.nome;
+    btn.addEventListener('click', () => {
+      planoAberto = plano;
+      renderPlano(plano);
+      $('#modal-plano').querySelector('.modal-caixa').scrollTop = 0;
+      abrirModal('#modal-plano');
+    });
+    wrap.appendChild(btn);
+  });
+}
 
-  $('#plano-aquecimento').innerHTML = PLANO_PDF.aquecimento.map(t => `<li>${t}</li>`).join('');
-  $('#plano-intervalos').innerHTML = PLANO_PDF.intervalos.map(t => `<li>${t}</li>`).join('');
-  $('#plano-tecnicas').innerHTML = PLANO_PDF.tecnicas
+function renderPlano(plano) {
+  $('#plano-nome').textContent = plano.nome;
+  $('#plano-fonte').textContent = plano.fonte;
+  $('#plano-aviso').textContent = plano.aviso;
+
+  $('#plano-aquecimento').innerHTML = plano.aquecimento.map(t => `<li>${t}</li>`).join('');
+  $('#plano-intervalos').innerHTML = plano.intervalos.map(t => `<li>${t}</li>`).join('');
+  $('#plano-tecnicas').innerHTML = plano.tecnicas
     .map(t => `<li><b>${t.nome}:</b> ${t.texto}</li>`).join('');
+  $('#btn-salvar-plano-pdf').textContent = `Salvar os ${plano.dias.length} treinos`;
 
   const lista = $('#plano-lista');
   lista.innerHTML = '';
-  PLANO_PDF.dias.forEach(dia => {
+  plano.dias.forEach(dia => {
     const bloco = document.createElement('div');
     bloco.className = 'preview-dia';
     bloco.innerHTML = `<h3>${dia.nome}</h3><p class="ex-meta">${dia.dia}</p>` + dia.itens.map(i => {
@@ -143,7 +162,8 @@ function renderPlanoPdf() {
 }
 
 $('#btn-salvar-plano-pdf').addEventListener('click', () => {
-  PLANO_PDF.dias.forEach(dia => {
+  if (!planoAberto) return;
+  planoAberto.dias.forEach(dia => {
     treinosDoPerfil().push({
       id: novoId(),
       nome: dia.nome,
@@ -154,5 +174,5 @@ $('#btn-salvar-plano-pdf').addEventListener('click', () => {
   salvar();
   renderTreinos();
   fecharModal('#modal-plano');
-  alert(`Os 5 treinos do PDF foram salvos no perfil de ${perfil().nome}! 💪🔥`);
+  alert(`Os ${planoAberto.dias.length} treinos foram salvos no perfil de ${perfil().nome}! 💪🔥`);
 });

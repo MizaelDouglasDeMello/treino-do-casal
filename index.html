@@ -22,8 +22,8 @@
       <p class="sub">Quem vai treinar hoje?</p>
       <div class="perfil-cards" id="perfil-cards"></div>
       <div class="perfil-footer">
-        <button class="btn-ghost" id="btn-exportar">Exportar dados</button>
-        <button class="btn-ghost" id="btn-importar">Importar dados</button>
+        <button class="btn-ghost" id="btn-exportar">Salvar backup</button>
+        <button class="btn-ghost" id="btn-importar">Restaurar backup</button>
         <input type="file" id="input-importar" accept=".json" hidden>
       </div>
     </div>
@@ -38,8 +38,10 @@
     </header>
 
     <div id="aba-treinos" class="conteudo">
-      <button class="btn-largo btn-primario" id="btn-abrir-plano-pdf">Plano ABCDE · 5x na semana</button>
+      <div id="lista-planos"></div>
       <button class="btn-largo btn-secundario" id="btn-abrir-gerador">Montar um treino pra mim</button>
+      <button class="btn-largo btn-secundario" id="btn-importar-pdf">Importar treino de um PDF</button>
+      <input type="file" id="input-pdf" accept=".pdf,application/pdf" hidden>
       <div id="lista-treinos"></div>
       <p id="treinos-vazio" class="vazio oculta">Nenhum treino ainda.<br>Toque em <b>＋</b> para montar o primeiro!</p>
     </div>
@@ -206,9 +208,41 @@
     </div>
   </div>
 
+  <!-- ===== MODAL: IMPORTAR TREINO DE PDF ===== -->
+  <div id="modal-importar" class="modal oculta">
+    <div class="modal-caixa modal-alta">
+      <button class="modal-fechar" data-fechar="modal-importar">✕</button>
+
+      <div id="importar-progresso">
+        <h2>Lendo o PDF</h2>
+        <p class="ex-meta" id="importar-etapa">Preparando…</p>
+        <div class="barra"><div class="barra-fill" id="importar-barra"></div></div>
+        <p class="aviso" id="importar-aviso">
+          O PDF é lido por reconhecimento de texto direto no seu celular — nada é enviado para lugar nenhum.
+          Na primeira vez o app baixa o leitor (~12 MB); depois fica salvo.
+        </p>
+      </div>
+
+      <div id="importar-revisao" class="oculta">
+        <h2>Confira antes de salvar</h2>
+        <p class="ex-meta" id="importar-resumo"></p>
+        <div id="importar-lista"></div>
+        <button class="btn-largo btn-primario" id="btn-salvar-importado">Salvar treinos</button>
+        <button class="btn-largo btn-ghost-largo" id="btn-cancelar-importado">Cancelar</button>
+      </div>
+
+      <div id="importar-erro" class="oculta">
+        <h2>Não deu para ler</h2>
+        <p class="ex-meta" id="importar-erro-texto"></p>
+        <button class="btn-largo btn-secundario" id="btn-fechar-erro">Fechar</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/exercises.js"></script>
   <script src="js/app.js"></script>
   <script src="js/generator.js"></script>
   <script src="js/planos.js"></script>
+  <script src="js/importar.js"></script>
 </body>
 </html>
