@@ -225,7 +225,7 @@ function abrirDetalheEx(ex, permitirAdd) {
   const feminino = perfil() && perfil().genero === 'f';
   const busca = 'como fazer ' + ex.nome + ' exercício' + (feminino ? ' mulher' : '');
   $('#btn-video-ex').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(busca);
-  $('#btn-video-ex').textContent = feminino ? '🎥 Ver vídeo (demonstração feminina)' : '🎥 Ver vídeo de demonstração';
+  $('#btn-video-ex').textContent = feminino ? 'Ver vídeo (demonstração feminina)' : 'Ver vídeo de demonstração';
 
   // animação: alterna as duas fotos (posição inicial/final)
   const img = $('#modal-ex-img');
@@ -255,7 +255,7 @@ $('#btn-add-ao-treino').addEventListener('click', () => {
   ts.forEach(t => {
     const btn = document.createElement('button');
     btn.className = 'escolha-treino';
-    btn.textContent = `🏋️ ${t.nome} (${t.itens.length} ex.)`;
+    btn.textContent = `${t.nome} · ${t.itens.length} ex.`;
     btn.addEventListener('click', () => {
       adicionarAoTreino(t, exSelecionado);
       fecharModal('#modal-treinos');
@@ -321,11 +321,12 @@ function renderTreino() {
       <img src="${imgUrl(ex, 0)}" alt="${ex.nome}" loading="lazy" data-acao="ver">
       <div class="item-corpo">
         <div class="item-nome" data-acao="ver">${ex.nome}</div>
+        ${item.tecnica ? `<div class="item-tecnica">${item.tecnica}</div>` : ''}
         <div class="item-campos">
           <div class="campo"><label>Séries</label><input type="number" inputmode="numeric" value="${item.series}" data-campo="series"></div>
-          <div class="campo"><label>Reps</label><input type="text" value="${item.reps}" data-campo="reps"></div>
           <div class="campo"><label>Carga</label><input type="text" placeholder="kg" value="${item.carga}" data-campo="carga"></div>
           <div class="campo"><label>Descanso</label><input type="text" value="${item.descanso || ''}" data-campo="descanso"></div>
+          <div class="campo campo-reps"><label>Reps</label><input type="text" value="${item.reps}" data-campo="reps"></div>
         </div>
       </div>
       ${acoes}`;

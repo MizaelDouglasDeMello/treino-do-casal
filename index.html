@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0f1115">
+  <meta name="theme-color" content="#0a0a0b">
   <title>Treino do Casal 💪</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,12 +18,12 @@
   <!-- ===== TELA: ESCOLHA DE PERFIL ===== -->
   <section id="tela-perfil" class="tela">
     <div class="perfil-wrap">
-      <h1 class="logo">💪 Treino do Casal</h1>
+      <h1 class="logo">Treino do Casal</h1>
       <p class="sub">Quem vai treinar hoje?</p>
       <div class="perfil-cards" id="perfil-cards"></div>
       <div class="perfil-footer">
-        <button class="btn-ghost" id="btn-exportar">⬆️ Exportar dados</button>
-        <button class="btn-ghost" id="btn-importar">⬇️ Importar dados</button>
+        <button class="btn-ghost" id="btn-exportar">Exportar dados</button>
+        <button class="btn-ghost" id="btn-importar">Importar dados</button>
         <input type="file" id="input-importar" accept=".json" hidden>
       </div>
     </div>
@@ -35,13 +38,14 @@
     </header>
 
     <div id="aba-treinos" class="conteudo">
-      <button class="btn-largo btn-gerar" id="btn-abrir-gerador">✨ Montar treino pra mim</button>
+      <button class="btn-largo btn-primario" id="btn-abrir-plano-pdf">Plano ABCDE · 5x na semana</button>
+      <button class="btn-largo btn-secundario" id="btn-abrir-gerador">Montar um treino pra mim</button>
       <div id="lista-treinos"></div>
       <p id="treinos-vazio" class="vazio oculta">Nenhum treino ainda.<br>Toque em <b>＋</b> para montar o primeiro!</p>
     </div>
 
     <div id="aba-exercicios" class="conteudo oculta">
-      <input type="search" id="busca-ex" class="busca" placeholder="🔍 Buscar exercício...">
+      <input type="search" id="busca-ex" class="busca" placeholder="Buscar exercício...">
       <div class="chips" id="chips-grupos"></div>
       <div class="grade-ex" id="grade-ex"></div>
     </div>
@@ -49,8 +53,14 @@
     <button id="fab" class="fab">＋</button>
 
     <nav class="nav-inferior">
-      <button class="nav-btn ativo" data-aba="treinos"><span>🏋️</span>Treinos</button>
-      <button class="nav-btn" data-aba="exercicios"><span>📖</span>Exercícios</button>
+      <button class="nav-btn ativo" data-aba="treinos">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M20 9v6M7 6v12M17 6v12M7 12h10"/></svg>
+        Treinos
+      </button>
+      <button class="nav-btn" data-aba="exercicios">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5zM8 8h7M8 12h7"/></svg>
+        Exercícios
+      </button>
     </nav>
   </section>
 
@@ -64,11 +74,11 @@
 
     <div class="conteudo">
       <div id="lista-itens"></div>
-      <p id="itens-vazio" class="vazio oculta">Treino vazio.<br>Toque em <b>＋ Adicionar exercício</b>.</p>
-      <button class="btn-largo btn-secundario" id="btn-add-ex">＋ Adicionar exercício</button>
-      <button class="btn-largo btn-primario" id="btn-concluir">✅ Concluir treino</button>
+      <p id="itens-vazio" class="vazio oculta">Treino vazio.<br>Toque em <b>Adicionar exercício</b>.</p>
+      <button class="btn-largo btn-secundario" id="btn-add-ex">Adicionar exercício</button>
+      <button class="btn-largo btn-primario" id="btn-concluir">Concluir treino</button>
       <p id="treino-historico" class="historico"></p>
-      <button class="btn-largo btn-perigo" id="btn-excluir-treino">🗑 Excluir treino</button>
+      <button class="btn-largo btn-perigo" id="btn-excluir-treino">Excluir treino</button>
     </div>
   </section>
 
@@ -81,8 +91,8 @@
       <p id="modal-ex-meta" class="ex-meta"></p>
       <h3>Como fazer:</h3>
       <ol id="modal-ex-passos"></ol>
-      <a class="btn-largo btn-secundario btn-link" id="btn-video-ex" target="_blank" rel="noopener">🎥 Ver vídeo de demonstração</a>
-      <button class="btn-largo btn-primario" id="btn-add-ao-treino">＋ Adicionar a um treino</button>
+      <a class="btn-largo btn-secundario btn-link" id="btn-video-ex" target="_blank" rel="noopener">Ver vídeo de demonstração</a>
+      <button class="btn-largo btn-primario" id="btn-add-ao-treino">Adicionar a um treino</button>
     </div>
   </div>
 
@@ -91,7 +101,7 @@
     <div class="modal-caixa modal-alta">
       <button class="modal-fechar" data-fechar="modal-picker">✕</button>
       <h2>Escolher exercício</h2>
-      <input type="search" id="picker-busca" class="busca" placeholder="🔍 Buscar...">
+      <input type="search" id="picker-busca" class="busca" placeholder="Buscar...">
       <div class="chips" id="picker-chips"></div>
       <div id="picker-lista" class="picker-lista"></div>
     </div>
@@ -103,14 +113,14 @@
       <button class="modal-fechar" data-fechar="modal-gerador">✕</button>
 
       <div id="gerador-form">
-        <h2>✨ Montar treino pra mim</h2>
+        <h2>Montar treino pra mim</h2>
         <p class="ex-meta">Responda e o app monta sua divisão de treinos.</p>
 
         <h3>Qual o seu objetivo?</h3>
         <div class="opcoes" data-pergunta="objetivo">
-          <button class="chip ativo" data-valor="hipertrofia">💪 Ganhar músculo</button>
-          <button class="chip" data-valor="emagrecer">🔥 Emagrecer</button>
-          <button class="chip" data-valor="tonificar">✨ Tonificar</button>
+          <button class="chip ativo" data-valor="hipertrofia">Ganhar músculo</button>
+          <button class="chip" data-valor="emagrecer">Emagrecer</button>
+          <button class="chip" data-valor="tonificar">Tonificar</button>
         </div>
 
         <h3>Seu nível na academia</h3>
@@ -130,16 +140,16 @@
 
         <h3>Onde vai treinar?</h3>
         <div class="opcoes" data-pergunta="equip">
-          <button class="chip ativo" data-valor="academia">🏋️ Academia</button>
-          <button class="chip" data-valor="casa">🏠 Casa (halteres)</button>
-          <button class="chip" data-valor="corpo">🤸 Só o corpo</button>
+          <button class="chip ativo" data-valor="academia">Academia</button>
+          <button class="chip" data-valor="casa">Casa (halteres)</button>
+          <button class="chip" data-valor="corpo">Só o corpo</button>
         </div>
 
         <h3>Quer dar foco em algo?</h3>
         <div class="opcoes" data-pergunta="foco">
-          <button class="chip ativo" data-valor="equilibrado">⚖️ Equilibrado</button>
-          <button class="chip" data-valor="inferior">🍑 Pernas e glúteos</button>
-          <button class="chip" data-valor="superior">💪 Parte de cima</button>
+          <button class="chip ativo" data-valor="equilibrado">Equilibrado</button>
+          <button class="chip" data-valor="inferior">Pernas e glúteos</button>
+          <button class="chip" data-valor="superior">Parte de cima</button>
         </div>
 
         <h3>Extras</h3>
@@ -148,15 +158,15 @@
           <button class="chip" data-valor="cardio">Cardio no final</button>
         </div>
 
-        <button class="btn-largo btn-primario" id="btn-gerar">✨ Gerar meu treino</button>
+        <button class="btn-largo btn-primario" id="btn-gerar">Gerar meu treino</button>
       </div>
 
       <div id="gerador-preview" class="oculta">
-        <h2>Seu plano está pronto! 🎉</h2>
+        <h2>Seu plano está pronto</h2>
         <p class="ex-meta" id="preview-resumo"></p>
         <div id="preview-lista"></div>
-        <button class="btn-largo btn-primario" id="btn-salvar-plano">✅ Salvar treinos</button>
-        <button class="btn-largo btn-secundario" id="btn-regerar">🔄 Gerar outra opção</button>
+        <button class="btn-largo btn-primario" id="btn-salvar-plano">Salvar treinos</button>
+        <button class="btn-largo btn-secundario" id="btn-regerar">Gerar outra opção</button>
         <button class="btn-largo btn-ghost-largo" id="btn-voltar-form">‹ Mudar respostas</button>
       </div>
     </div>
@@ -171,8 +181,34 @@
     </div>
   </div>
 
+  <!-- ===== MODAL: PLANO PRONTO (PDF) ===== -->
+  <div id="modal-plano" class="modal oculta">
+    <div class="modal-caixa modal-alta">
+      <button class="modal-fechar" data-fechar="modal-plano">✕</button>
+      <h2 id="plano-nome"></h2>
+      <p class="ex-meta" id="plano-fonte"></p>
+      <p class="aviso" id="plano-aviso"></p>
+
+      <h3>Aquecimento</h3>
+      <ul class="plano-notas" id="plano-aquecimento"></ul>
+
+      <h3>Intervalos e repetições</h3>
+      <ul class="plano-notas" id="plano-intervalos"></ul>
+
+      <h3>Técnicas usadas</h3>
+      <ul class="plano-notas" id="plano-tecnicas"></ul>
+
+      <h3>A divisão</h3>
+      <p class="ex-meta">Seg A · Ter B · Qua C · Qui descanso · Sex D · Sáb E · Dom descanso</p>
+      <div id="plano-lista"></div>
+
+      <button class="btn-largo btn-primario" id="btn-salvar-plano-pdf">Salvar os 5 treinos</button>
+    </div>
+  </div>
+
   <script src="js/exercises.js"></script>
   <script src="js/app.js"></script>
   <script src="js/generator.js"></script>
+  <script src="js/planos.js"></script>
 </body>
 </html>

@@ -70,6 +70,31 @@ const EXERCICIOS = [
     ]
   },
 
+  {
+    id: 'Smith_Machine_Incline_Bench_Press', nome: 'Supino inclinado no Smith', grupo: 'Peito', equip: 'Máquina',
+    passos: [
+      'Coloque o banco inclinado (30–45°) sob a barra do Smith, na altura da parte de cima do peito.',
+      'Destrave a barra e desça devagar até tocar levemente o peito.',
+      'Empurre até esticar os braços, sem travar os cotovelos.'
+    ]
+  },
+  {
+    id: 'Decline_Barbell_Bench_Press', nome: 'Supino declinado', grupo: 'Peito', equip: 'Barra',
+    passos: [
+      'Deite no banco declinado prendendo bem as pernas nos apoios.',
+      'Desça a barra até a parte de baixo do peito.',
+      'Empurre para cima até esticar os braços.'
+    ]
+  },
+  {
+    id: 'Incline_Dumbbell_Flyes', nome: 'Crucifixo inclinado', grupo: 'Peito', equip: 'Halteres',
+    passos: [
+      'Deite no banco inclinado com os halteres acima do peito, palmas viradas uma para a outra.',
+      'Abra os braços em arco, cotovelos levemente dobrados, até sentir alongar o peito.',
+      'Feche no mesmo caminho, como se abraçasse alguém.'
+    ]
+  },
+
   // ============ COSTAS ============
   {
     id: 'Wide-Grip_Lat_Pulldown', nome: 'Puxada alta (pulley)', grupo: 'Costas', equip: 'Polia',
@@ -133,6 +158,15 @@ const EXERCICIOS = [
       'Posicione as coxas no apoio com os pés presos e cruze os braços no peito.',
       'Desça o tronco à frente controlando.',
       'Suba até o corpo ficar alinhado, sem passar da linha reta.'
+    ]
+  },
+
+  {
+    id: 'Close-Grip_Front_Lat_Pulldown', nome: 'Puxada frente supinada', grupo: 'Costas', equip: 'Polia',
+    passos: [
+      'Sente na máquina e segure a barra com pegada supinada (palmas viradas para você), na largura dos ombros.',
+      'Puxe a barra até a parte de cima do peito, levando os cotovelos para trás e para baixo.',
+      'Suba devagar até esticar os braços, sem soltar a tensão das costas.'
     ]
   },
 
@@ -302,6 +336,15 @@ const EXERCICIOS = [
     ]
   },
 
+  {
+    id: 'Smith_Machine_Calf_Raise', nome: 'Panturrilha em pé no Smith', grupo: 'Panturrilha', equip: 'Máquina',
+    passos: [
+      'Coloque um step embaixo da barra do Smith e apoie a barra no trapézio.',
+      'Deixe os calcanhares descerem além da borda do step, alongando a panturrilha.',
+      'Suba na ponta dos pés o mais alto que conseguir e desça devagar.'
+    ]
+  },
+
   // ============ OMBROS ============
   {
     id: 'Dumbbell_Shoulder_Press', nome: 'Desenvolvimento com halteres', grupo: 'Ombros', equip: 'Halteres',
@@ -376,6 +419,23 @@ const EXERCICIOS = [
     ]
   },
 
+  {
+    id: 'Front_Cable_Raise', nome: 'Elevação frontal na corda', grupo: 'Ombros', equip: 'Polia',
+    passos: [
+      'Prenda a corda na polia baixa e segure uma ponta em cada mão, de costas para o aparelho.',
+      'Levante os braços esticados até a altura dos olhos, abrindo um pouco a corda no final.',
+      'Desça devagar controlando o peso.'
+    ]
+  },
+  {
+    id: 'Cable_Seated_Lateral_Raise', nome: 'Elevação lateral unilateral no cabo', grupo: 'Ombros', equip: 'Polia',
+    passos: [
+      'Fique de lado para a polia baixa e segure a pegada com a mão mais distante, passando à frente do corpo.',
+      'Levante o braço para o lado até a altura do ombro, com o cotovelo levemente dobrado.',
+      'Segure o pico da contração e desça devagar.'
+    ]
+  },
+
   // ============ BÍCEPS ============
   {
     id: 'Barbell_Curl', nome: 'Rosca direta com barra', grupo: 'Bíceps', equip: 'Barra',
@@ -434,6 +494,31 @@ const EXERCICIOS = [
     ]
   },
 
+  {
+    id: 'Incline_Dumbbell_Curl', nome: 'Rosca com halteres no banco 45°', grupo: 'Bíceps', equip: 'Halteres',
+    passos: [
+      'Sente no banco inclinado a 45° e deixe os braços soltos ao lado do corpo, com um halter em cada mão.',
+      'Suba os halteres girando o punho, sem tirar o cotovelo do lugar.',
+      'Segure o pico da contração e desça devagar até esticar bem o braço.'
+    ]
+  },
+  {
+    id: 'Machine_Preacher_Curls', nome: 'Rosca Scott na máquina', grupo: 'Bíceps', equip: 'Máquina',
+    passos: [
+      'Ajuste o banco para que a axila fique apoiada na parte de cima do apoio.',
+      'Suba a pegada contraindo o bíceps, sem levantar os cotovelos do apoio.',
+      'Desça devagar até quase esticar o braço e repita.'
+    ]
+  },
+  {
+    id: 'Cable_Hammer_Curls_-_Rope_Attachment', nome: 'Rosca com corda na polia', grupo: 'Bíceps', equip: 'Polia',
+    passos: [
+      'Prenda a corda na polia baixa e segure uma ponta em cada mão, palmas viradas uma para a outra.',
+      'Suba a corda mantendo os cotovelos colados no corpo.',
+      'Desça devagar controlando a volta.'
+    ]
+  },
+
   // ============ TRÍCEPS ============
   {
     id: 'Triceps_Pushdown', nome: 'Tríceps pulley (barra)', grupo: 'Tríceps', equip: 'Polia',
@@ -481,6 +566,23 @@ const EXERCICIOS = [
       'Apoie as mãos na beirada do banco atrás do corpo, pernas esticadas à frente.',
       'Desça o corpo dobrando os cotovelos até ~90°.',
       'Empurre de volta até esticar os braços.'
+    ]
+  },
+
+  {
+    id: 'Cable_Incline_Triceps_Extension', nome: 'Tríceps testa com corda no banco 45°', grupo: 'Tríceps', equip: 'Polia',
+    passos: [
+      'Coloque um banco inclinado de costas para a polia baixa e segure a corda com as duas mãos atrás da cabeça.',
+      'Estique os braços para cima e para frente, mantendo os cotovelos parados.',
+      'Volte devagar até sentir alongar o tríceps.'
+    ]
+  },
+  {
+    id: 'Cable_Rope_Overhead_Triceps_Extension', nome: 'Tríceps francês com corda', grupo: 'Tríceps', equip: 'Polia',
+    passos: [
+      'De costas para a polia, segure a corda acima da cabeça com os cotovelos apontados para frente.',
+      'Estique os braços para a frente abrindo a corda no final do movimento.',
+      'Volte devagar sem deixar os cotovelos abrirem.'
     ]
   },
 
@@ -573,6 +675,23 @@ const EXERCICIOS = [
       'Fique em posição de flexão com os braços esticados.',
       'Traga um joelho em direção ao peito e alterne rapidamente as pernas.',
       'Mantenha o quadril baixo e o abdômen firme.'
+    ]
+  },
+
+  {
+    id: 'Decline_Crunch', nome: 'Abdominal supra na prancha', grupo: 'Abdômen', equip: 'Banco',
+    passos: [
+      'Deite na prancha declinada e prenda bem as pernas nos apoios.',
+      'Enrole o tronco levando as costelas em direção ao quadril, sem puxar o pescoço.',
+      'Desça devagar até quase encostar as costas e repita.'
+    ]
+  },
+  {
+    id: 'Knee_Hip_Raise_On_Parallel_Bars', nome: 'Abdominal infra na torre', grupo: 'Abdômen', equip: 'Paralelas',
+    passos: [
+      'Apoie os antebraços na torre (paralelas) com o corpo solto e as costas apoiadas.',
+      'Traga os joelhos em direção ao peito enrolando o quadril para cima.',
+      'Desça devagar sem balançar o corpo.'
     ]
   },
 
