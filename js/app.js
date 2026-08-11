@@ -121,6 +121,7 @@ $('#input-importar').addEventListener('change', e => {
 function abrirHome() {
   $('#home-titulo').textContent = 'Treinos de ' + perfil().nome;
   $('#home-emoji').textContent = perfil().emoji;
+  renderBotoesPlanos();
   renderTreinos();
   renderGrade();
   mostrarTela('#tela-home');
